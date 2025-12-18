@@ -1,70 +1,235 @@
-# Getting Started with Create React App
+Техническое задание 
+1. Введение
+Назначение проекта
+Проект представляет собой веб‑платформу для размещения пользовательских задач и откликов на них. Система предназначена для упрощения поиска исполнителей для разовых задач с возможностью денежной оплаты либо обмена навыками. 
+Область применения
+Платформа применяется в сфере peer‑to‑peer взаимодействия между частными лицами (студенты, фрилансеры, специалисты начального и среднего уровня), которым требуется быстрое выполнение задач без сложных контрактных процедур.
+Термины и определения
+1.	Задача - описание работы, размещенное пользователем‑заказчиком.
+2.	Отклик - предложение пользователя‑исполнителя выполнить задачу с обязательным комментарием.
+3.	Открепленная задача - задача, по которой пользователь получил ответ и убрал её из закрепленных.
+4.	Обмен навыками - тип оплаты, при котором вместо денег предлагается услуга или навык.
+5.	Skill Points (SP) - условный показатель активности и репутации пользователя.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+2. Описание проблемы
+Решаемая проблема
+Пользователи часто сталкиваются с трудностями при поиске исполнителей для небольших задач или разовых услуг. Существующие решения либо избыточно сложны, либо ориентированы на крупные проекты.
+Целевая аудитория
+1.	Студенты и молодые специалисты
+2.	Частные лица, нуждающиеся в помощи
+3.	Пользователи, готовые работать за оплату или обмен навыками
+4.	Работодатели и предприятия, которым нужна быстрая помощь
 
-## Available Scripts
+3. Цели и задачи разработки
+Цели системы
+1.	Обеспечить простой и быстрый процесс публикации задач
+2.	Дать возможность откликаться с обязательным комментарием
+3.	Возможность быстрой оплаты или обмена навыками за выполненную задачу
+Бизнес‑цели
+1.	Повышение вовлеченности пользователей
+2.	Формирование первоначального активного сообщества
+3.	Охват населения через СМИ и социальные сети
+4.	Создание MVP для дальнейшего масштабирования
 
-In the project directory, you can run:
+4. Требования к системе
+4.1 Функциональные требования
+Основные модули
+1.	Модуль управления задачами
+2.	Модуль откликов
+3.	Модуль пользовательского профиля
+4.	Модуль модальных окон (создание задачи, отклик, просмотр откликов)
+Пользовательские сценарии (Use Cases)
+●	Пользователь создаёт задачу (адрес и дата/время выполнения необязательны)
+●	Пользователь просматривает список задач на главной странице
+●	Пользователь откликается на задачу с обязательным комментарием (строго до 4 строк)
+●	Пользователь видит статус своего отклика (ожидание / принято / отказ)
+●	Заказчик принимает или отклоняет отклик
+●	Пользователь может открепить задачу после получения ответа
 
-### `npm start`
+Логика работы
+User road
+●	Главная страница со всеми задачами, просмотр задач возможен без авторизации
+●	Для взаимодействия с задачами и другими элементами необходимо войти в аккаунт
+●	При наличии аккаунта, осуществляется вход в него. В ином случае пользователю нужно пройти регистрацию через почту
+●	Возможность откликнуться на задачу(максимум 2 задачи), обязательно нужно написать комментарий
+●	Возможность отказаться от задачи
+●	Поиск задачи по словам и категориям, которые интересуют пользователя
+●	Личный кабинет, где можно увидеть список созданных задач, рейтинг, скилл пойнты, отклики на созданные задачи
+●	Пользователь получает добро на выполнение задачи и получает контактные данные работодателя
+●	Выполнив задачу пользователь получает оценку от работодателя, может получит отзыв. И получает награду в денежном виде или обмена навыками
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+4.2 Нефункциональные требования
+●	Производительность: загрузка списка задач ≤ 2 секунд
+●	Безопасность: защита API, проверка прав доступа
+●	Надежность: корректная обработка ошибок и пустых состояний
+●	Масштабируемость: возможность расширения функционала без изменения архитектуры
+●	UX/UI: минималистичный интерфейс, единый стиль, адаптивность
+●	Совместимость: современные браузеры (Chrome, Firefox, Safari), корректная работа через мобильные устройства
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+4.3 Ограничения
+●	Стек: React + Node.js + PostgreSQL
+●	Архитектура: клиент-сервер, REST API
+●	Ограничение откликов: не более 2 активных задач у исполнителя
+●	Отсутствие real‑time обновлений (без WebSocket на этапе MVP)
 
-### `npm test`
+5. Требования к архитектуре
+Целевая архитектура
+Client-Server архитектура с REST API.
+Основные компоненты
+●	Frontend: React, модальные окна, управление состоянием
+●	Backend: Node.js, Express, DAO‑слой
+●	Database: PostgreSQL
+Взаимодействие
+Frontend → REST API → DAO → PostgreSQL
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+6. Требования к базе данных
+СУБД
+PostgreSQL
+Основные сущности
+●	users
+●	tasks
+●	task_responses
+Поля задачи
+●	id
+●	title
+●	description
+●	category
+●	price
+●	payment_type
+●	barter_offer
+●	address (nullable)
+●	due_date_time (nullable)
+●	status
+●	created_at
+Требования к данным
+●	Целостность связей
+●	Nullable поля для адреса и времени
 
-### `npm run build`
+7. Требования к интерфейсу
+Основные экраны
+●	Главная страница (список задач)
+●	Модальное окно создания задачи
+●	Модальное окно отклика
+●	Модальное окно просмотра откликов
+●	Профиль пользователя
+Пользовательские роли
+●	Заказчик
+●	Исполнитель
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Поведение интерфейса
+●	Условный рендеринг полей
+●	Отображение адреса и времени только при наличии
+●	Визуальное выделение откликнутых задач
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+8. Требования к тестированию
+●	Unit‑тесты для DAO и сервисов
+●	API‑тесты энд поинтов
+●	UI‑тесты пользовательских сценариев
+Критерии приемки
+●	Пользователь может создать и просмотреть задачу
+●	Отклик невозможен без комментария
+●	Статусы задач обновляются корректно
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+9. Требования к развертыванию
+●	Сервер: Linux VPS
+●	Node.js LTS
+●	PostgreSQL 14+
+●	Переменные окружения для подключения к БД
 
-### `npm run eject`
+10. Критерии готовности MVP
+Обязательные функции
+●	Создание задач
+●	Отклики с комментариями
+●	Принятие и отказ откликов
+●	Отображение статусов
+Минимум для демонстрации
+●	Главная страница
+●	Модальные окна
+●	Работа с БД
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Roadmap проекта
+Проект разрабатывается по гибкой методологии Agile с использованием Scrum-подхода. Команда состоит из 2 разработчиков. Общая длительность проекта 4 недели
+Этап 1. Анализ и подготовка 
+●	Уточнение требований (ТЗ)
+●	Формирование MVP
+●	Проектирование архитектуры
+●	Подготовка среды разработки
+Этап 2. Разработка базового функционала 
+●	Аутентификация и регистрация пользователей
+●	Создание и просмотр задач
+●	Фильтрация и поиск задач
+●	Подключение базы данных
+Этап 3. Реализация откликов и логики взаимодействия 
+●	Отклики на задачи с комментариями
+●	Ограничение количества активных откликов
+●	Статусы откликов
+●	Просмотр откликов владельцем задачи
+Этап 4. Расширение функционала 
+●	Обмен навыками (barter)
+●	Добавление адреса и даты выполнения
+●	Профиль пользователя
+●	Управление своими задачами
+Этап 5. Тестирование и доработка 
+●	Исправление ошибок
+●	UI/UX улучшения
+●	Оптимизация запросов
+●	Подготовка к демонстрации
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. Backlog проекта (MoSCoW)
+Must Have 
+●	Регистрация и вход пользователей
+●	Создание задач
+●	Просмотр списка задач
+●	Отклик на задачу с комментарием
+●	Просмотр откликов владельцем задачи
+Should Have 
+●	Ограничение откликов
+●	Статусы откликов
+●	Обмен навыками
+●	Фильтрация и поиск
+Could Have 
+●	Адрес и время выполнения задачи
+●	Рейтинг пользователей
+●	Улучшенный UI
+Won't Have
+●	Платежная система
+●	Уведомления
+●	Мобильное приложение
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3. Спринт-планирование (Scrum)
+Проект разбит на спринты:
+Спринт 1: Базовая архитектура, авторизация, БД
+Спринт 2: Создание и отображение задач
+Спринт 3: Отклики, статусы, модальные окна
+Спринт 4: Barter, адрес, дата, профиль
+Спринт 5: Тестирование, багфиксы, улучшения
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+4. Риски и способы их минимизации
+Технические риски
+●	Ошибки интеграции фронтенда и бэкенда
+Минимизация: раннее API-тестирование
+●	Проблемы с БД и миграциями
+Минимизация: резервное копирование и контроль схемы
+Организационные риски
+●	Ограниченное время у команды
+Минимизация: четкий MVP, отказ от лишнего функционала
+●	Отсутствие опыта
+Минимизация: использование проверенных технологий
+Продуктовые риски
+●	Низкая ценность для пользователей
+Минимизация: фокус на реальной задаче помощи
+●	Перегруженный интерфейс
+Минимизация: минималистичный UI
+5. Дальнейший план развития проекта
+Краткосрочно (1–2 месяца)
+●	Сбор обратной связи
+●	Исправление UX-проблем
+●	Улучшение производительности
+Среднесрочно (3–6 месяцев)
+●	Уведомления
+●	История задач и откликов
+●	Улучшенная система рейтингов
+Долгосрочно (6–12 месяцев)
+●	Мобильная версия
+●	Геолокация
+●	Интеграция платежей
